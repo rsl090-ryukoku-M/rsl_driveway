@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+/* ↓追加 */
+.leaflet-container {
+  height: 80vh;
+  width: 100%;
+}
+/* ↑追加 */
