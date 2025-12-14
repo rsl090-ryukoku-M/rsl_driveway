@@ -3,7 +3,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import CategoryPicker from '@/services/driveways/CategoryPicker';
-import { getRecommendationsByIds, type DrivewayRec } from '@/services/driveways/getRecommendations';
+import {
+  getRecommendationsByIds,
+  type DrivewayRec,
+} from '@/services/driveways/getRecommendations';
 
 const MainMap = dynamic(() => import('./MainMap'), { ssr: false });
 
@@ -32,9 +35,11 @@ export default function MainPage() {
 
   // 地図に渡す“表示対象ドライブウェイIDリスト”
   const recommendedIds = useMemo(
-    () => (recs?.length ? recs.map((r) => r.name) : null),
+    () => (recs?.length ? recs.map((r) => r.id) : null),
     [recs],
   );
+  console.log('recs[0]=', recs?.[0]);
+
 
   // カテゴリ変更時に推薦を取り直す
   useEffect(() => {
@@ -75,7 +80,7 @@ export default function MainPage() {
 
       {/* 右カラム: 選択中ドライブウェイ情報 + 地図 */}
       <section className="lg:col-span-2 grid grid-rows-[auto_1fr] gap-3">
-        {/* 選択中ドライブウェイ */}
+        {/* 選択中ドライブウェイ（スポット一覧は表示しない） */}
         <div className="rounded border p-2">
           <h2 className="text-sm font-semibold mb-1">選択中のドライブウェイ</h2>
           {lastSelected ? (
@@ -86,23 +91,19 @@ export default function MainPage() {
               </div>
 
               {lastSelected.spots.length ? (
-                <ul className="mt-2 list-disc pl-5 space-y-1">
-                  {lastSelected.spots.map((s) => (
-                    <li key={s.id} className="text-sm">
-                      {s.name}{' '}
-                      <span className="text-gray-400">
-                        ({s.lat.toFixed(4)}, {s.lon.toFixed(4)})
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-1 text-xs text-gray-500">
+                  スポット数: {lastSelected.spots.length} 件
+                  （地図上のピンをホバーするとスポット名が表示されます）
+                </div>
               ) : (
-                <div className="text-xs text-gray-500">スポットがありません</div>
+                <div className="mt-1 text-xs text-gray-500">
+                  このドライブウェイには登録されたスポットがありません。
+                </div>
               )}
             </div>
           ) : (
             <div className="text-xs text-gray-500">
-              地図の線をクリックすると、ここにスポット一覧が出ます。
+              地図の線をクリックすると、選択中のドライブウェイがここに表示されます。
             </div>
           )}
         </div>
@@ -121,4 +122,3 @@ export default function MainPage() {
     </div>
   );
 }
-

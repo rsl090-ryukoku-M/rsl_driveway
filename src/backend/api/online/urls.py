@@ -9,6 +9,8 @@ from .views import (
     SpotCategoryViewSet,
     DrivewayGeoJSONView,
     RecommendDrivewaysView,
+    DrivewaySpotsView, 
+    SpotPhotoProxyView,  
 )
 
 router = DefaultRouter()
@@ -27,6 +29,8 @@ urlpatterns = [
         RecommendDrivewaysView.as_view(),
         name="recommend_driveways",
     ),
+    path("driveway_spots/", DrivewaySpotsView.as_view(), name="spots"),
+    path("spot_photo/", SpotPhotoProxyView.as_view(), name="spot_photo"),
     path("", include(router.urls)),
 ]
 
