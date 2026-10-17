@@ -1,0 +1,80 @@
+{
+  "seed": 20261017,
+  "previously_reviewed_excluded": 37,
+  "audit_n": 150,
+  "screen_positive_n": 100,
+  "screen_negative_n": 50,
+  "allocation": {
+    "screen_positive": {
+      "ビーナスライン（蓼科・霧ヶ峰・美ヶ原）": {
+        "population_n": 36,
+        "sample_n": 24,
+        "expansion_weight": 1.5
+      },
+      "磐梯吾妻スカイライン": {
+        "population_n": 32,
+        "sample_n": 21,
+        "expansion_weight": 1.5238095238095237
+      },
+      "立山連峰ドライブ（富山空港・県道6号・国道8号）": {
+        "population_n": 24,
+        "sample_n": 16,
+        "expansion_weight": 1.5
+      },
+      "いろは坂（国道120号）": {
+        "population_n": 10,
+        "sample_n": 7,
+        "expansion_weight": 1.4285714285714286
+      },
+      "やまなみハイウェイ（大分・熊本）": {
+        "population_n": 33,
+        "sample_n": 22,
+        "expansion_weight": 1.5
+      },
+      "秋吉台カルストロード": {
+        "population_n": 15,
+        "sample_n": 10,
+        "expansion_weight": 1.5
+      }
+    },
+    "screen_negative": {
+      "ビーナスライン（蓼科・霧ヶ峰・美ヶ原）": {
+        "population_n": 115,
+        "sample_n": 16,
+        "expansion_weight": 7.1875
+      },
+      "磐梯吾妻スカイライン": {
+        "population_n": 63,
+        "sample_n": 9,
+        "expansion_weight": 7.0
+      },
+      "立山連峰ドライブ（富山空港・県道6号・国道8号）": {
+        "population_n": 8,
+        "sample_n": 1,
+        "expansion_weight": 8.0
+      },
+      "UFOライン（町道瓶ヶ森線）": {
+        "population_n": 39,
+        "sample_n": 6,
+        "expansion_weight": 6.5
+      },
+      "いろは坂（国道120号）": {
+        "population_n": 53,
+        "sample_n": 8,
+        "expansion_weight": 6.625
+      },
+      "やまなみハイウェイ（大分・熊本）": {
+        "population_n": 55,
+        "sample_n": 8,
+        "expansion_weight": 6.875
+      },
+      "秋吉台カルストロード": {
+        "population_n": 14,
+        "sample_n": 2,
+        "expansion_weight": 7.0
+      }
+    }
+  },
+  "labeler": "validation_labeler.html",
+  "note": "Random stratified audit excluding previously rated images; model scores and sampling strata are hidden in labeler. Join exported labels to validation_sample.csv by image_id to estimate PPV/recall with stratum weights."
+}

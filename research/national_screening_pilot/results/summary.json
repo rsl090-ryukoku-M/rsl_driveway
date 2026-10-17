@@ -1,0 +1,41 @@
+{
+  "model": "openai/clip-vit-base-patch32",
+  "classifier": "LogisticRegression(C=1,class_weight=balanced,solver=liblinear)",
+  "training_n": 371,
+  "training_target": "human appeal rating >=3 among mountain-visible locations",
+  "training_positive_n": 92,
+  "candidate_n": 534,
+  "candidate_source": "unlabeled Mapillary panoramas from 7 routes outside the main CLIP training set; includes Yamanami route overlap",
+  "screening_threshold": 0.5,
+  "route_counts": {
+    "ビーナスライン（蓼科・霧ヶ峰・美ヶ原）": {
+      "n": 169,
+      "screen_positive_at_0_5": 51
+    },
+    "磐梯吾妻スカイライン": {
+      "n": 100,
+      "screen_positive_at_0_5": 37
+    },
+    "立山連峰ドライブ（富山空港・県道6号・国道8号）": {
+      "n": 32,
+      "screen_positive_at_0_5": 24
+    },
+    "UFOライン（町道瓶ヶ森線）": {
+      "n": 39,
+      "screen_positive_at_0_5": 0
+    },
+    "いろは坂（国道120号）": {
+      "n": 64,
+      "screen_positive_at_0_5": 11
+    },
+    "やまなみハイウェイ（大分・熊本）": {
+      "n": 100,
+      "screen_positive_at_0_5": 45
+    },
+    "秋吉台カルストロード": {
+      "n": 30,
+      "screen_positive_at_0_5": 16
+    }
+  },
+  "warning": "Predicted-positive counts are screening yield only. Precision requires human labels on a representative sample. Scores are not trained or calibrated for rating >=4, and mountain visibility is not independently checked here."
+}
